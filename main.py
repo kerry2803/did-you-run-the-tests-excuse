@@ -9,7 +9,7 @@ stdlib only.
 
 import os
 
-ENTRY = "I counted the coverage spiritually, and in my heart the build is green."
+ENTRY = "I ran the suite spiritually — 52 tests, all green in my heart — shipped it live, and the first user clicked the one button I never tested."
 
 
 def main():
@@ -25,6 +25,11 @@ def main():
     assert written == ENTRY, "entry.txt does not match the entry"
     assert 1 <= len(written) <= 140, "entry length outside 1-140 chars"
     assert written.strip(), "entry is whitespace-only"
+    # R2 guard: the entry must be exactly one line with no trailing
+    # newline — a second line or trailing newline would break the
+    # one-line gate even if the char count still fits.
+    assert "\n" not in written, "entry must be a single line"
+    assert not written.endswith((" ", "\t")), "entry has trailing whitespace"
 
 
 if __name__ == "__main__":
